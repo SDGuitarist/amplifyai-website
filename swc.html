@@ -61,12 +61,44 @@
   }
   </script>
   <style>
-    .event-page .home-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: .78rem 1.4rem; font-size: 1rem; font-weight: 700; text-decoration: none; }
-    .event-hero { padding: clamp(3rem, 8vw, 7rem) 0 clamp(3rem, 7vw, 6rem); }
-    .event-hero h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 5.4rem); line-height: .95; letter-spacing: -.04em; }
-    .event-subtitle { margin: .8rem 0 0; font-family: var(--font-heading); font-size: clamp(1.3rem, 3.4vw, 2.1rem); line-height: 1.15; color: var(--home-red); }
-    .event-facts { display: grid; gap: .35rem; margin: 1.6rem 0; padding: 1rem 1.2rem; border-left: 4px solid var(--home-red); background: var(--home-cream); font-weight: 600; line-height: 1.5; }
-    .event-lead { max-width: 640px; margin-top: 1.6rem; color: var(--home-muted); line-height: 1.7; }
+    .event-page .home-btn { text-align: center; line-height: 1.35; max-width: 100%; display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: .78rem 1.4rem; font-size: 1rem; font-weight: 700; text-decoration: none; }
+    .event-page { overflow-wrap: anywhere; }
+    .event-hero p, .sample p { margin-bottom: 0; }
+    .event-page .home-nav-inner { gap: 1rem; }
+    .event-hero .section-kicker, .sample .section-kicker { margin-bottom: 1rem; }
+    .event-hero { padding: clamp(2rem, 5vw, 5rem) 0; }
+    .event-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .event-hero h1 { margin: 0; font-size: clamp(3rem, 5.85vw, 5rem); line-height: 1.02; letter-spacing: -.045em; }
+    .event-hero h1 span { display: block; color: var(--home-red); }
+    .event-hero .event-lead { max-width: 32em; margin-top: 1.35rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.55; }
+    .event-note { margin-top: .9rem; font-size: .95rem; color: var(--home-muted); }
+    .event-facts { padding: clamp(1.25rem, 2.5vw, 2.25rem); background: var(--home-cream); border-top: 4px solid var(--home-red); }
+    .event-price { font-weight: 600; line-height: 1.25; }
+    .event-price strong { margin-right: .25rem; font: 600 2.1rem/1 var(--font-heading); }
+    .event-times { margin: 1rem 0 .8rem; border-top: 1px solid var(--home-line); }
+    .event-times div { display: flex; justify-content: space-between; gap: .1rem .6rem; flex-wrap: wrap; padding: .48rem 0; border-bottom: 1px solid var(--home-line); }
+    .event-times dt { font-weight: 700; }
+    .event-times dd { margin: 0; }
+    .event-place, .event-next { font-size: .94rem; line-height: 1.5; color: var(--home-muted); }
+    .event-facts .home-btn { width: 100%; margin: 1.2rem 0 1rem; padding-inline: .65rem; }
+    .event-next strong { color: var(--home-ink); }
+    .sample { background: var(--home-cream); padding: clamp(2.5rem, 6vw, 5rem) 0; }
+    .sample-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 6vw, 6rem); }
+    .sample h2 { margin: 0; font-size: clamp(2.1rem, 4.3vw, 3.9rem); letter-spacing: -.04em; line-height: 1.04; }
+    .sample dt { font-weight: 700; color: var(--home-red); font-size: .92rem; }
+    .sample dd { margin: .2rem 0 1rem; font-size: 1.1rem; }
+    .sample details { margin-top: .7rem; border-block: 1px solid var(--home-line); }
+    .sample summary { padding: .85rem 0; cursor: pointer; font-weight: 700; color: var(--home-red); }
+    .sample summary:hover, .sample-actions a, .sample-actions button, .faq a { text-decoration: underline; text-underline-offset: .2em; }
+    .sample details p { margin: 0 0 1rem; }
+    .sample details blockquote { border-left: 3px solid var(--home-red); padding-left: 1rem; margin: 0 0 1rem; }
+    .sample-actions { display: flex; align-items: baseline; margin-top: .75rem; gap: .2rem 1.5rem; flex-wrap: wrap; }
+    .sample-actions a, .sample-actions button { font: inherit; font-weight: 600; color: var(--home-red); cursor: pointer; padding: .65rem 0; background: transparent; border: 0; }
+    .share-fallback input { width: 100%; padding: .6rem; font: inherit; }
+    .share-status { color: var(--home-muted); font-size: .94rem; }
+    .event-page :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .event-page .home-btn:focus-visible { outline-color: var(--home-ink); }
+    .event-page .event-sticky .home-btn:focus-visible, .event-page .program-close .home-btn:focus-visible { outline-color: var(--home-cream); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
     .night-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--home-line); }
     .night-steps li { display: grid; grid-template-columns: 70px 1fr; gap: 1.5rem; padding: 1.6rem 0; border-bottom: 1px solid var(--home-line); }
@@ -77,18 +109,54 @@
     .faq dt { margin-top: 1.4rem; font-weight: 700; }
     .faq dd { margin: .3rem 0 0; color: var(--home-muted); line-height: 1.7; }
     .signup { max-width: 560px; }
-    .signup input[type="text"], .signup input[type="email"] { width: 100%; box-sizing: border-box; min-height: 48px; padding: .7rem .9rem; font: inherit; font-size: 16px; border: 1px solid var(--home-line); border-radius: 6px; background: #fff; }
     .signup .home-btn { margin-top: 1.2rem; border: 0; cursor: pointer; }
     .signup-note { margin-top: .9rem; color: var(--home-muted); font-size: .92rem; line-height: 1.6; }
     .event-sticky { display: none; }
-    @media (max-width: 700px) {
-      .night-steps li { grid-template-columns: 1fr; gap: .4rem; }
-      .event-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; background: var(--home-night); color: var(--home-cream); font-weight: 700; }
-      .event-sticky .home-btn { min-height: 44px; padding: .55rem 1rem; box-shadow: none; }
-      .event-page { padding-bottom: 72px; }
+    @media (max-width: 900px) {
+      .event-grid, .sample-grid { grid-template-columns: 1fr; gap: 1.3rem; }
+      .event-hero .home-shell, .sample .home-shell { max-width: 40rem; }
+      .event-hero { padding: 1.7rem 0 2rem; }
+      .event-hero h1 { font-size: clamp(2rem, 10.4vw, 3.6rem); }
+      .event-hero .section-kicker { margin-bottom: .75rem; letter-spacing: .12em; }
+      .event-hero .event-lead { margin-top: .85rem; font-size: 1rem; line-height: 1.45; }
+      .event-note { margin-top: .5rem; line-height: 1.45; }
+      .event-facts { padding: 1.1rem; }
+      .event-times { font-size: .95rem; margin: .75rem 0; }
+      .event-times div { padding: .4rem 0; }
+      .event-page .home-menu { max-height: calc(100dvh - 67px); overflow-y: auto; }
     }
+    @media screen and (max-width: 700px) {
+      .night-steps li { grid-template-columns: 1fr; gap: .4rem; }
+      .event-sticky:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom, 0px)); background: var(--home-night); color: var(--home-cream); font-weight: 700; }
+      .home-nav:has(.home-menu.is-open) ~ .event-sticky { display: none; }
+      .event-sticky .home-btn { min-height: 44px; padding: .55rem 1rem; box-shadow: none; }
+      .event-page { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+      html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+      .event-page .program-section-heading h2, .event-page .program-tools h2 { font-size: clamp(2rem, 9vw, 2.5rem); }
+    }
+    @media (max-height: 400px) {
+      .event-sticky:not([hidden]) { display: none; }
+      .event-page .home-nav { position: relative; }
+      .event-page { padding-bottom: 0; }
+    }
+    @media (max-width: 360px) {
+      .event-facts { padding: .9rem; }
+      .event-times div { flex-direction: column; }
+      .event-price strong { font-size: 1.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
-  <noscript><style>@media(max-width:900px){.home-menu{display:flex!important;position:static!important;flex-direction:column}.nav-toggle{display:none!important}}</style></noscript>
+  <noscript>
+    <style>
+      @media (max-width: 900px) {
+        .home-nav { position: static; }
+        .home-nav-inner { flex-direction: column; gap: .5rem; padding-block: 1rem; }
+        .home-menu { display: flex; position: static; flex-wrap: wrap; flex-direction: row; gap: .8rem; padding: 0; border: 0; }
+        .home-menu .nav-cta, .home-menu a { margin: 0; padding: .25rem; border: 0; }
+        .nav-toggle { display: none; }
+      }
+    </style>
+  </noscript>
 </head>
 <body class="program-page event-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -116,23 +184,56 @@
 
   <main id="main">
     <header class="event-hero">
-      <div class="home-shell">
-        <p class="section-kicker">Hands-on AI class · Southwestern College · Chula Vista</p>
-        <h1>Practical AI for Everyday Work</h1>
-        <p class="event-subtitle">Bring a real task. Leave knowing whether the AI got it right.</p>
-        <div class="event-facts">
-          <span>4 Saturdays · March 6 to 27, 2027</span>
-          <span>First class Mar 6, 4:00 to 6:30 pm · then 10:00 am to 12:30 pm</span>
-          <span>Southwestern College, Chula Vista Campus · 900 Otay Lakes Rd</span>
-          <span>$105 · Free AI tools only · Computers provided</span>
+      <div class="home-shell event-grid">
+        <div>
+          <p class="section-kicker">Southwestern College · Chula Vista</p>
+          <h1>Practical AI for <span>Everyday Work</span></h1>
+          <p class="event-lead">Bring a task you’ve been putting off. Learn to write a better prompt, spot mistakes in the answer, and decide what to use.</p>
+          <p class="event-note">Beginners welcome. We’ll use free AI tools. Computers provided.</p>
         </div>
-        <p class="event-lead">Most of us use AI now, but nobody showed us how to ask for what we actually want, or how to tell when the answer misses the mark. In this class you bring something real, like a proposal to finish, an appointment to prepare for, or a topic to learn, and you make progress on it with AI while I help you check the results.</p>
-        <div class="hero-actions">
-          <a class="home-btn home-btn-primary js-register" href="https://registration.xendirect.com/swccd/courseDisplay.cfm?schID=1901">Register at Southwestern College</a>
-          <a class="home-btn home-btn-paper" href="#updates">Not ready? Get updates</a>
+        <div class="event-facts">
+          <p class="event-price"><strong>$105</strong> for all four Saturdays</p>
+          <dl class="event-times">
+            <div><dt>March 6, 2027</dt><dd>4–6:30 p.m.</dd></div>
+            <div><dt>March 13, 20 &amp; 27</dt><dd>10 a.m.–12:30 p.m.</dd></div>
+          </dl>
+          <p class="event-place">900 Otay Lakes Rd, Chula Vista<br>Parking permit required.</p>
+          <a class="home-btn home-btn-primary js-register" data-placement="hero" href="https://registration.xendirect.com/swccd/courseDisplay.cfm?schID=1901" aria-describedby="registration-steps">Register at Southwestern College</a>
+          <p class="event-next" id="registration-steps">On the college page, scroll down to <strong>Register/Login Now</strong>. Sign in or create an account, add the March class (CE-257-73) to your cart and complete payment.</p>
         </div>
       </div>
     </header>
+
+    <section class="sample" aria-labelledby="sample-title">
+      <div class="home-shell sample-grid">
+        <div>
+          <p class="section-kicker">Try a class exercise</p>
+          <h2 id="sample-title">Would you send this reply?</h2>
+        </div>
+        <div>
+          <dl>
+            <dt>Fictional customer inquiry</dt>
+            <dd>“Could you send a quote for our event next month?”</dd>
+            <dt>AI draft</dt>
+            <dd>“I can do it for $500 and deliver by Friday.”</dd>
+          </dl>
+          <p><strong>What did the draft promise without your approval?</strong></p>
+          <details>
+            <summary>Show the edit</summary>
+            <blockquote>“What date is the event, and what would you like me to provide? Once I have those details, I can check availability and work up a quote.”</blockquote>
+            <p>The draft invented a price and a deadline. You decide what you can promise.</p>
+          </details>
+          <div class="sample-actions">
+            <button type="button" id="share-class" hidden>Share the March schedule</button>
+            <a href="#updates">Get updates</a>
+          </div>
+          <p class="share-status" role="status"></p>
+          <label class="share-fallback">Copy this link to share the March schedule
+            <input type="url" readonly value="https://amplifyai.to/swc?utm_source=referral&amp;utm_medium=share&amp;utm_campaign=swc_mar27&amp;utm_content=friend">
+          </label>
+        </div>
+      </div>
+    </section>
 
     <section class="program-section">
       <div class="home-shell">
@@ -223,7 +324,7 @@
           <dt>What do I bring?</dt>
           <dd>A real task you want help with. The college provides the computers.</dd>
           <dt>How do I register and pay?</dt>
-          <dd>Use the Register button on this page. It opens the class listing, where you log in or create an account. Registration closes a week before the first class.</dd>
+          <dd>Use the Register button on this page. On the college listing, scroll down to <strong>Register/Login Now</strong>. Sign in or create an account, add section CE-257-73 to your cart and complete payment through Southwestern College.</dd>
           <dt>I can't find the class on the college website. What do I do?</dt>
           <dd>Skip the Keyword box, since a small typo can bring up nothing. On the <a href="https://registration.xendirect.com/swccd/search.cfm">Course Search page</a>, open the Session drop-down and pick "SP27 CE Courses." The class code is CE-257-73. You can also call Community Education at <a href="tel:6194826533">(619) 482-6533</a>.</dd>
           <dt>Do I need to pay for parking?</dt>
@@ -237,14 +338,14 @@
     <section class="program-close">
       <div class="home-shell program-close-grid">
         <div><p class="section-kicker light">Starts Saturday, March 6, 2027</p><h2>Save your seat.</h2></div>
-        <div><p>Register through Southwestern College Community Education.</p><a class="home-btn home-btn-paper js-register" href="https://registration.xendirect.com/swccd/courseDisplay.cfm?schID=1901">Register now</a></div>
+        <div><p>On the college page, scroll down to <strong>Register/Login Now</strong> for section CE-257-73.</p><a class="home-btn home-btn-paper js-register" data-placement="footer" href="https://registration.xendirect.com/swccd/courseDisplay.cfm?schID=1901">Register now</a></div>
       </div>
     </section>
   </main>
 
-  <div class="event-sticky">
+  <div class="event-sticky" hidden>
     <span>$105 · Starts Mar 6</span>
-    <a class="home-btn home-btn-primary js-register" href="https://registration.xendirect.com/swccd/courseDisplay.cfm?schID=1901">Register</a>
+    <a class="home-btn home-btn-primary js-register" data-placement="sticky" href="https://registration.xendirect.com/swccd/courseDisplay.cfm?schID=1901">Register</a>
   </div>
 
   <footer class="home-footer">
@@ -278,7 +379,10 @@
     }
     document.querySelectorAll('.js-register').forEach((link) => {
       link.addEventListener('click', () => {
-        if (typeof gtag === 'function') gtag('event', 'register_click', { event_label: 'swc' });
+        if (typeof gtag === 'function') gtag('event', 'register_click', {
+          event_label: 'swc',
+          cta_placement: link.dataset.placement
+        });
         if (typeof fbq === 'function') fbq('trackCustom', 'RegisterClickSWC');
       });
     });
@@ -287,6 +391,47 @@
         if (typeof gtag === 'function') gtag('event', 'updates_click', { channel: link.dataset.channel });
         if (typeof fbq === 'function') fbq('track', 'Lead');
       });
+    });
+
+    // Keep both ordinary registration links usable without any scripts.
+    const sticky = document.querySelector('.event-sticky');
+    if ('IntersectionObserver' in window) {
+      const visible = new Set();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) visible.add(target);
+          else visible.delete(target);
+        });
+        sticky.hidden = visible.size > 0;
+      });
+      document.querySelectorAll('main .js-register').forEach(link => observer.observe(link));
+    }
+
+    const shareButton = document.querySelector('#share-class');
+    const fallback = document.querySelector('.share-fallback');
+    const shareLink = fallback.querySelector('input');
+    const shareStatus = document.querySelector('.share-status');
+    fallback.hidden = true;
+    shareButton.hidden = false;
+    shareButton.addEventListener('click', async () => {
+      shareStatus.textContent = '';
+      fallback.hidden = true;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, url: shareLink.value });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(shareLink.value);
+        shareStatus.textContent = 'March schedule link copied.';
+      } catch {
+        fallback.hidden = false;
+        shareLink.focus();
+        shareLink.select();
+      }
     });
   </script>
 </body>
