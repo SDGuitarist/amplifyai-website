@@ -138,12 +138,10 @@
   </noscript>
 
   <style>
-    .audit-form select { width: 100%; border: 0; border-bottom: 1px solid rgba(251,248,242,.42); border-radius: 0; padding: .7rem .2rem; color: var(--home-cream); background: transparent; font: inherit; }
-    .audit-form button { font-family: var(--font-body); font-weight: 700; }
-    .audit-form select option { color: #1d1d1b; }
-    .audit-form select:focus { outline: 2px solid var(--home-lime); outline-offset: 4px; }
-    .audit-form .field-hint { margin: -.2rem 0 0; color: rgba(251,248,242,.6); font-size: .85rem; line-height: 1.5; }
-    .audit-form .form-note { margin-top: 1rem; color: rgba(251,248,242,.7); font-size: .9rem; line-height: 1.6; }
+    .audit-embed iframe { display: block; width: 100%; height: 2150px; border: 0; background: #fff; }
+    .audit-embed .form-note { margin-top: 1rem; color: rgba(251,248,242,.75); font-size: .9rem; line-height: 1.6; }
+    .audit-embed .form-note a { color: var(--home-lime); text-decoration: underline; }
+    @media (max-width: 700px) { .audit-embed iframe { height: 2500px; } }
     .map-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
     .map-cols div { padding: 1rem; background: #fff; border-top: 4px solid var(--home-red); }
     .map-cols h3 { margin: 0 0 .4rem; font-size: 1rem; font-family: var(--font-body); font-weight: 700; color: var(--home-red); }
@@ -266,48 +264,10 @@
           <p>Answer these and I'll reply within 2 business days with times for the call. If the 10 January spots are full, I'll tell you and offer the next opening.</p>
           <p class="contact-phone">Questions first?<br><a href="tel:6197553246">619-755-3246</a></p>
         </div>
-        <form action="https://formspree.io/f/xpqodrkv" method="POST" class="home-contact-form audit-form">
-          <input type="hidden" name="source" value="amplify-audit-2027-01">
-          <input type="hidden" name="_subject" value="Free workflow audit request">
-          <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <label for="business">Business or organization</label>
-          <input id="business" name="business" type="text" autocomplete="organization" required>
-          <label for="team">How many people work on this workflow?</label>
-          <select id="team" name="team_size" required>
-            <option value="">Choose one</option>
-            <option>Just me</option>
-            <option>2 to 5</option>
-            <option>6 to 20</option>
-            <option>More than 20</option>
-          </select>
-          <label for="workflow">1. Which one workflow should we look at?</label>
-          <textarea id="workflow" name="workflow" rows="3" required></textarea>
-          <p class="field-hint">For example: answering new client inquiries, writing proposals, scheduling, invoicing.</p>
-          <label for="tools">2. Which AI tools do you use for it now, if any?</label>
-          <input id="tools" name="ai_tools" type="text">
-          <label for="today">3. Today, what does AI do on its own, and what do you check before it goes out?</label>
-          <textarea id="today" name="ai_today" rows="3" required></textarea>
-          <label for="worry">4. What's one thing you'd never want AI to get wrong here?</label>
-          <textarea id="worry" name="never_wrong" rows="3" required></textarea>
-          <label for="phone">5. Best phone number for the call (optional)</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel">
-          <label for="heard">6. Where did you hear about this?</label>
-          <select id="heard" name="heard_from">
-            <option value="">Choose one</option>
-            <option>Instagram</option>
-            <option>Facebook page</option>
-            <option>A Facebook group</option>
-            <option>LinkedIn</option>
-            <option>Someone told me</option>
-            <option>Other</option>
-          </select>
-          <button class="home-btn home-btn-paper" type="submit">Apply for my free audit</button>
-          <p class="form-note">Please don't include client names, passwords or private data. I'll only use your details for this audit and to follow up about it.</p>
-        </form>
+        <div class="audit-embed">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSef0TN7eZ_I-A_lGeDQBoVFgVS1rbDrs6yIUanZ63nKvTTmKw/viewform?embedded=true" title="Free workflow audit application form" loading="lazy">Loading the form...</iframe>
+          <p class="form-note">Form not showing? <a class="js-apply" data-placement="form_link" href="https://docs.google.com/forms/d/e/1FAIpQLSef0TN7eZ_I-A_lGeDQBoVFgVS1rbDrs6yIUanZ63nKvTTmKw/viewform" target="_blank" rel="noopener">Open the application form</a>. Please don't include client names, passwords or private data. I'll only use your details for this audit and to follow up about it.</p>
+        </div>
       </div>
     </section>
 
@@ -371,11 +331,6 @@
       link.addEventListener('click', () => {
         if (typeof gtag === 'function') gtag('event', 'cta_click', { cta: 'audit_apply', cta_placement: link.dataset.placement });
       });
-    });
-    const auditForm = document.querySelector('.audit-form');
-    auditForm.addEventListener('submit', () => {
-      if (typeof gtag === 'function') gtag('event', 'form_submit', { form_name: 'workflow_audit' });
-      if (typeof fbq === 'function') fbq('track', 'Lead');
     });
   </script>
 </body>
