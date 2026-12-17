@@ -71,6 +71,7 @@
   }
   </script>
   <noscript><style>@media(max-width:900px){.home-menu{display:flex!important;position:static!important;flex-direction:column}.nav-toggle{display:none!important}}</style></noscript>
+  <style>.form-thanks{color:var(--home-cream);font-size:1.15rem;font-weight:600;line-height:1.6;margin:0;}</style>
 </head>
 
 <body class="home-v2">
@@ -394,15 +395,15 @@
           <p>Tell me about the room, the project, or the part of your work that keeps getting stuck. I will read it and tell you whether I think I can help.</p>
           <p class="contact-phone">Prefer to call or text?<br><a href="tel:6197553246">619-755-3246</a></p>
         </div>
-        <form action="https://formspree.io/f/xpqodrkv" method="POST" class="home-contact-form">
-          <input type="hidden" name="source" value="amplify-homepage-2026">
-          <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <iframe name="gform_sink" title="Form submission" hidden></iframe>
+        <form action="https://docs.google.com/forms/d/e/1FAIpQLSeE3RwMqmBt66I-UOSuxwmhktYbiiBscFK3qKbVwie9xT_Kng/formResponse" method="POST" target="gform_sink" class="home-contact-form">
+          <input type="hidden" name="entry.864201967" value="homepage">
           <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
+          <input id="name" name="entry.1110732890" type="text" autocomplete="name" required>
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
+          <input id="email" name="entry.201749365" type="email" autocomplete="email" required>
           <label for="message">What are you working on?</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
+          <textarea id="message" name="entry.80637185" rows="5" required></textarea>
           <button class="home-btn home-btn-paper" type="submit">Send Alex a note</button>
         </form>
       </div>
@@ -448,11 +449,25 @@
       }
     });
 
+    // Contact form sends to Google Forms (hidden iframe keeps visitors on this page)
     const contactForm = document.querySelector('.home-contact-form');
-    contactForm.addEventListener('submit', () => {
-      if (typeof gtag === 'function') gtag('event', 'form_submit', { form_name: 'homepage_contact' });
-      if (typeof fbq === 'function') fbq('track', 'Lead');
-    });
+    const contactFrame = document.querySelector('iframe[name="gform_sink"]');
+    let contactSent = false;
+    if (contactForm && contactFrame) {
+      contactForm.addEventListener('submit', () => {
+        contactSent = true;
+        if (typeof gtag === 'function') gtag('event', 'form_submit', { form_name: 'homepage_contact' });
+        if (typeof fbq === 'function') fbq('track', 'Lead');
+      });
+      contactFrame.addEventListener('load', () => {
+        if (!contactSent) return;
+        const note = document.createElement('p');
+        note.className = 'form-thanks';
+        note.setAttribute('role', 'status');
+        note.textContent = "Thanks, it's sent. I'll read it and get back to you.";
+        contactForm.replaceWith(note);
+      });
+    }
   </script>
 </body>
 </html>

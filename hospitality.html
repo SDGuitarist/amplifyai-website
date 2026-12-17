@@ -77,6 +77,7 @@
   }
   </script>
   <noscript><style>@media(max-width:900px){.home-menu{display:flex!important;position:static!important;flex-direction:column}.nav-toggle{display:none!important}}</style></noscript>
+  <style>.form-thanks{font-size:1.1rem;font-weight:600;margin-top:1rem;}</style>
 </head>
 <body class="has-bottom-cta">
 
@@ -293,32 +294,32 @@
       <div class="container">
         <h2>Book a Free 30-Minute Discovery Call</h2>
         <p class="landing-register-subtitle">Tell me about your properties and your biggest operational challenge. No pitch, no pressure. If I can help, I'll tell you how. If I can't, I'll tell you that too.</p>
-        <form action="https://formspree.io/f/xpqodrkv" method="POST" class="contact-form" style="text-align: left;">
-          <input type="hidden" name="source" value="hospitality">
-          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <iframe name="gform_sink" title="Form submission" hidden></iframe>
+        <form action="https://docs.google.com/forms/d/e/1FAIpQLSeE3RwMqmBt66I-UOSuxwmhktYbiiBscFK3qKbVwie9xT_Kng/formResponse" method="POST" target="gform_sink" class="contact-form" style="text-align: left;">
+          <input type="hidden" name="entry.864201967" value="hospitality">
           <div class="form-row">
             <div class="form-group">
               <label for="name">Name</label>
-              <input type="text" id="name" name="name" required placeholder="Your name">
+              <input type="text" id="name" name="entry.1110732890" required placeholder="Your name">
             </div>
             <div class="form-group">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" required placeholder="you@yourhotel.com">
+              <input type="email" id="email" name="entry.201749365" required placeholder="you@yourhotel.com">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="business">Business Name</label>
-              <input type="text" id="business" name="business" placeholder="Hotel or business name">
+              <input type="text" id="business" name="entry.1605431340" placeholder="Hotel or business name">
             </div>
             <div class="form-group">
               <label for="properties">Number of Properties</label>
-              <input type="text" id="properties" name="properties" placeholder="e.g., 3">
+              <input type="text" id="properties" name="entry.1598333070" placeholder="e.g., 3">
             </div>
           </div>
           <div class="form-group">
             <label for="challenge">What's your biggest operational challenge?</label>
-            <textarea id="challenge" name="challenge" rows="4" placeholder="A few sentences is plenty. What's not working the way it should?"></textarea>
+            <textarea id="challenge" name="entry.80637185" rows="4" placeholder="A few sentences is plenty. What's not working the way it should?"></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Send It</button>
         </form>
@@ -365,12 +366,23 @@
       });
     }
 
-    // Lead tracking on the hospitality contact form (mirrors the homepage form)
+    // Contact form sends to Google Forms (hidden iframe keeps visitors on this page)
     const contactForm = document.querySelector('.contact-form');
-    if (contactForm) {
+    const contactFrame = document.querySelector('iframe[name="gform_sink"]');
+    let contactSent = false;
+    if (contactForm && contactFrame) {
       contactForm.addEventListener('submit', () => {
+        contactSent = true;
         if (typeof gtag === 'function') gtag('event', 'form_submit', { form_name: 'hospitality_contact' });
         if (typeof fbq === 'function') fbq('track', 'Lead');
+      });
+      contactFrame.addEventListener('load', () => {
+        if (!contactSent) return;
+        const note = document.createElement('p');
+        note.className = 'form-thanks';
+        note.setAttribute('role', 'status');
+        note.textContent = "Thanks, it's sent. I'll read it and get back to you.";
+        contactForm.replaceWith(note);
       });
     }
   </script>

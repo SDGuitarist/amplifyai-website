@@ -226,7 +226,6 @@
               <input type="hidden" name="result_step" id="capture-step">
               <input type="hidden" name="score" id="capture-score">
               <input type="hidden" name="biggest_blocker" id="capture-blocker">
-              <input type="hidden" name="_subject" value="New AI Ladder quiz result">
               <p class="ladder-capture-msg" id="ladder-capture-msg" role="status"></p>
             </form>
           </div>
@@ -286,8 +285,8 @@
     }
 
     // --- Quiz logic ---
-    // Lead capture posts to Formspree (AJAX).
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mrenqaqg';
+    // Lead capture posts to Google Forms (AI Ladder quiz results).
+    const GFORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSdyTqs_5o6Odq1LBy-UEiEHD9HNsx-7dG_W6vJrFA0eD7G96A/formResponse';
 
     const RESULTS = {
       curious: {
@@ -389,29 +388,26 @@
       captureMsg.className = 'ladder-capture-msg';
       captureMsg.textContent = '';
 
-      if (FORMSPREE_ENDPOINT.indexOf('YOUR_FORM_ID') !== -1) {
-        captureMsg.textContent = "Email capture isn't wired up yet. (Add your Formspree ID.)";
+      const email = captureForm.querySelector('input[name="email"]').value.trim();
+      if (!email || !captureForm.querySelector('input[name="email"]').checkValidity()) {
+        captureMsg.textContent = "Please enter a valid email address.";
         captureMsg.classList.add('err');
         return;
       }
-
-      const data = new FormData(captureForm);
+      const body = new URLSearchParams();
+      body.append('entry.1381864196', email);
+      body.append('entry.1154998512', document.getElementById('capture-step').value);
+      body.append('entry.654564223', document.getElementById('capture-score').value);
+      body.append('entry.826320924', document.getElementById('capture-blocker').value);
       try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          captureForm.reset();
-          captureMsg.textContent = "Got it. Check your inbox shortly.";
-          captureMsg.classList.add('ok');
-          if (typeof gtag === 'function') { gtag('event', 'ladder_lead', { step: document.getElementById('capture-step').value }); }
-          if (typeof fbq === 'function') { fbq('track', 'Lead'); }
-        } else {
-          captureMsg.textContent = "Something went wrong. Please try again.";
-          captureMsg.classList.add('err');
-        }
+        // Google Forms does not send a readable reply to other sites, so a sent request counts as success.
+        await fetch(GFORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body });
+        const sentStep = document.getElementById('capture-step').value;
+        captureForm.reset();
+        captureMsg.textContent = "Got it. Check your inbox shortly.";
+        captureMsg.classList.add('ok');
+        if (typeof gtag === 'function') { gtag('event', 'ladder_lead', { step: sentStep }); }
+        if (typeof fbq === 'function') { fbq('track', 'Lead'); }
       } catch (err) {
         captureMsg.textContent = "Something went wrong. Please try again.";
         captureMsg.classList.add('err');
